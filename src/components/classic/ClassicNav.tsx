@@ -57,7 +57,7 @@ export function ClassicNav() {
         <div className="flex items-center gap-3">
           <a
             href={profile.resumeUrl}
-            download
+            download={profile.resumeDownloadName}
             className="hidden items-center gap-2 rounded-md border border-accent/50 bg-accent/10 px-4 py-2 font-display text-xs font-semibold uppercase tracking-wider text-accent transition-all hover:shadow-accent-glow sm:flex"
           >
             <Download size={16} />
@@ -91,7 +91,7 @@ export function ClassicNav() {
             <li>
               <a
                 href={profile.resumeUrl}
-                download
+                download={profile.resumeDownloadName}
                 className="font-display text-sm font-semibold uppercase tracking-wider text-accent"
               >
                 Download Résumé

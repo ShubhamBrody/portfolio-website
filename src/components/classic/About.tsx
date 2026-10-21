@@ -57,8 +57,16 @@ export function About() {
                   <span className="text-white/40">$</span> cat role.txt
                 </p>
                 <p className="mb-3 text-white/80">
-                  {profile.title} @ {profile.company} · {profile.location}
+                  {profile.title} · ex-{profile.formerCompany} · {profile.location}
                 </p>
+                {profile.available && (
+                  <>
+                    <p className="text-neon-green">
+                      <span className="text-white/40">$</span> cat status.txt
+                    </p>
+                    <p className="mb-3 text-neon-cyan">● Open to new roles — SWE / AI engineering</p>
+                  </>
+                )}
                 <p className="text-neon-green">
                   <span className="text-white/40">$</span> cat education.txt
                 </p>

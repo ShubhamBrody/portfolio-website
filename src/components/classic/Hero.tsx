@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Download, ArrowDown, ArrowRight } from 'lucide-react';
+import { Download, ArrowDown, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { profile } from '@/data/portfolio';
 import { Icon } from '@/components/ui/Icon';
 import { CountUp } from '@/components/ui/CountUp';
@@ -23,9 +23,19 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-4 font-mono text-sm uppercase tracking-[0.4em] text-neon-cyan"
+          className="mb-4 flex items-center gap-3 font-mono text-sm uppercase tracking-[0.4em] text-neon-cyan"
         >
-          {profile.available ? '◢ Available for opportunities' : profile.title}
+          {profile.available ? (
+            <>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-green opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-neon-green" />
+              </span>
+              Open to new roles
+            </>
+          ) : (
+            profile.title
+          )}
         </motion.p>
 
         <motion.h1
@@ -44,7 +54,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mt-6 max-w-2xl font-sans text-xl text-white/70 md:text-2xl"
         >
-          {profile.title} <span className="text-neon-cyan">@ {profile.company}</span>.{' '}
+          {profile.title} <span className="text-neon-cyan">· ex-{profile.formerCompany}</span>.{' '}
           {profile.tagline}
         </motion.p>
 
@@ -62,8 +72,21 @@ export function Hero() {
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/[0.06] px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-all hover:border-white/50 hover:bg-white/10"
+          >
+            <Github size={18} />
+            GitHub
+            <ArrowUpRight
+              size={16}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+          <a
             href={profile.resumeUrl}
-            download
+            download={profile.resumeDownloadName}
             className="inline-flex items-center gap-2 rounded-md border border-white/15 px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white/80 transition-all hover:border-neon-magenta/60 hover:text-white hover:shadow-neon-magenta"
           >
             <Download size={18} />

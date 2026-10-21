@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import { SITE_URL } from '@/data/portfolio';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,45 +25,49 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const SITE_URL = 'https://shubham-tiwari.vercel.app';
+const SITE_TITLE = 'Shubham Tiwari — Software Engineer (ex-Microsoft)';
+const SITE_DESCRIPTION =
+  'Shubham Tiwari is a Software Engineer (ex-Microsoft) building AI multi-agent systems and ' +
+  'distributed platforms — a hackathon-winning AutoGen bug-triage platform, Kafka rebuilt in ' +
+  'Go, a C++20 game engine and 30+ AI solutions.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Shubham Tiwari — Software Engineer @ Microsoft | AI & Distributed Systems',
+    default: `${SITE_TITLE} | AI & Distributed Systems`,
     template: '%s | Shubham Tiwari',
   },
-  description:
-    'Shubham Tiwari is a Software Engineer at Microsoft building AI multi-agent systems, ' +
-    'distributed platforms, and autonomous trading engines. Explore an interactive 3D portfolio.',
+  description: SITE_DESCRIPTION,
   keywords: [
     'Shubham Tiwari',
     'Software Engineer',
-    'Microsoft',
     'AI Engineer',
+    'ex-Microsoft',
     'Multi-agent systems',
+    'AutoGen',
+    'Model Context Protocol',
     'Distributed Systems',
     'FastAPI',
+    'Spring Boot',
+    'Go',
     'Next.js',
-    'React Three Fiber',
-    '3D Portfolio',
   ],
   authors: [{ name: 'Shubham Tiwari' }],
   creator: 'Shubham Tiwari',
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    title: 'Shubham Tiwari — Software Engineer @ Microsoft',
+    title: SITE_TITLE,
     description:
-      'Interactive 3D portfolio — AI multi-agent systems, distributed platforms, and autonomous trading engines.',
+      'AI multi-agent systems, distributed platforms and 30+ AI builds — open to new roles.',
     siteName: 'Shubham Tiwari Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shubham Tiwari — Software Engineer @ Microsoft',
-    description:
-      'Interactive 3D portfolio — AI multi-agent systems & distributed platforms.',
+    title: SITE_TITLE,
+    description: 'AI multi-agent systems & distributed platforms — open to new roles.',
   },
   robots: {
     index: true,

@@ -11,7 +11,7 @@ export function Achievements() {
           <SectionHeading index="05" subtitle="Trophy Wall" title="Achievements" />
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {achievements.map((a, i) => (
             <Reveal key={a.id} variant="flip" delay={i * 0.12}>
               <div className="hud-corner group relative h-full rounded-lg border border-white/10 bg-void-100/50 p-7 text-center transition-all hover:border-neon-yellow/40">

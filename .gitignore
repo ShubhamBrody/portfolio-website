@@ -29,3 +29,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local résumé source — the published copy lives at public/resume.pdf
+/*.pdf

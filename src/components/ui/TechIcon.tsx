@@ -28,8 +28,19 @@ import {
   SiFfmpeg,
   SiStripe,
   SiSalesforce,
+  SiGo,
+  SiSpringboot,
+  SiDotnet,
+  SiKotlin,
+  SiOllama,
+  SiGreensock,
+  SiAnthropic,
+  SiGit,
+  SiExpress,
+  SiH2Database,
 } from 'react-icons/si';
 import { FaMicrosoft } from 'react-icons/fa';
+import { TbBrandCSharp } from 'react-icons/tb';
 
 /**
  * Maps a technology / company name to its brand icon. Returns null for names
@@ -41,12 +52,19 @@ const MAP: Record<string, IconType> = {
   typescript: SiTypescript,
   javascript: SiJavascript,
   'c/c++': SiCplusplus,
+  'c++20': SiCplusplus,
+  'c#': TbBrandCSharp,
+  go: SiGo,
   java: SiOpenjdk,
+  kotlin: SiKotlin,
   // backend
   fastapi: SiFastapi,
+  'spring boot': SiSpringboot,
+  '.net 8': SiDotnet,
   nestjs: SiNestjs,
   fastify: SiFastify,
   'node.js': SiNodedotjs,
+  express: SiExpress,
   celery: SiCelery,
   redis: SiRedis,
   // frontend / desktop
@@ -60,15 +78,21 @@ const MAP: Record<string, IconType> = {
   mongodb: SiMongodb,
   sqlite: SiSqlite,
   prisma: SiPrisma,
+  h2: SiH2Database,
   docker: SiDocker,
   kubernetes: SiKubernetes,
+  git: SiGit,
   // ai / ml
   'azure openai': SiOpenai,
   openai: SiOpenai,
+  whisper: SiOpenai,
+  anthropic: SiAnthropic,
+  ollama: SiOllama,
   pytorch: SiPytorch,
   cuda: SiNvidia,
   'ffmpeg (nvenc)': SiFfmpeg,
   ffmpeg: SiFfmpeg,
+  gsap: SiGreensock,
   stripe: SiStripe,
   // companies
   microsoft: FaMicrosoft,

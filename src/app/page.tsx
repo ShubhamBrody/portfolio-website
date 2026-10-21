@@ -10,18 +10,22 @@ import { Footer } from '@/components/classic/Footer';
 import { ScrollProgress } from '@/components/classic/ScrollProgress';
 import { InteractiveBackground } from '@/components/ui/InteractiveBackground';
 import ThemeSwitcher from '@/components/ui/ThemeSwitcher';
-import { profile, skillGroups } from '@/data/portfolio';
+import { SITE_URL, education, profile, skillGroups } from '@/data/portfolio';
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   jobTitle: profile.title,
-  worksFor: { '@type': 'Organization', name: profile.company },
+  url: SITE_URL,
+  sameAs: profile.socials.filter((s) => s.href.startsWith('http')).map((s) => s.href),
   address: { '@type': 'PostalAddress', addressLocality: profile.location },
   email: profile.email,
   knowsAbout: skillGroups.flatMap((g) => g.skills),
-  alumniOf: 'Graphic Era Hill University',
+  alumniOf: [
+    ...education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+    { '@type': 'Organization', name: profile.formerCompany },
+  ],
   description: profile.summary,
 };
 
